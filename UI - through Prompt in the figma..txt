@@ -1,0 +1,247 @@
+UI -> through Prompt in the figma.
+Now i am using Cursor for making end to end Product.
+I have connected Figma -> Cursor through the MCP Server.
+
+FIGMA API Token:
+----------------
+https://developers.figma.com/docs/rest-api/?utm_source=chatgpt.com
+
+
+
+FIGMA MCP Connection Steps:
+
+git clone https://github.com/GLips/Figma-Context-MCP.git
+
+
+
+PROMPT in Cursor
+Read my connected Figma design completely and convert it into a production-ready, fully functional AI Product Manager portfolio website.
+
+Requirements:
+
+Project Details:
+Name: Anuj Singh Yadav
+Role: Aspiring AI Product Manager
+
+Background:
+- Software Development Engineer with strong product thinking
+- BITSOM AI Product Management certified
+- Hands-on experience in:
+- PRD creation
+- Product strategy
+- Feature prioritization
+- User research
+- AI workflows
+- End-to-end product management
+
+Task:
+
+1. Read and analyze all Figma frames, layouts, typography, colors, spacing, components and interactions.
+
+2. Recreate the design exactly while making it fully responsive across:
+- Mobile
+- Tablet
+- Desktop
+- Large screens
+
+3. Use the following stack:
+
+Frontend:
+- Next.js (App Router)
+- TypeScript
+- Tailwind CSS
+- Framer Motion
+- Lucide React
+
+4. Create a clean production folder structure:
+
+src/
+├── app/
+├── components/
+├── sections/
+├── lib/
+├── hooks/
+├── data/
+├── types/
+├── public/
+
+5. Convert repeated Figma elements into reusable components:
+
+Examples:
+- Navbar
+- Buttons
+- Cards
+- Project cards
+- Skill cards
+- Timeline cards
+- Contact form
+- Footer
+
+6. Add smooth animations:
+
+Hero:
+- Typing effect
+- Animated background
+- Floating particles
+- Scroll indicator
+- CTA animations
+
+Scrolling:
+- Fade in
+- Slide up
+- Reveal animation
+- Stagger effects
+
+Cards:
+- Hover scale
+- Hover glow
+- Expand animation
+
+Page:
+- Smooth transitions
+- Micro interactions
+
+Performance requirements:
+- Lazy load heavy components
+- Avoid animation lag
+- Keep Lighthouse score optimized
+
+7. Functional sections:
+
+Hero section:
+- Name
+- AI Product Manager title
+- Rotating skills:
+- Product Thinking
+- AI Strategy
+- PRDs
+- User Research
+- Product Analytics
+- AI Workflows
+
+About section:
+- Storytelling timeline:
+SDE → AI → Product Management → AI Product Thinking
+
+Skills section:
+Product:
+- Product Strategy
+- PRD Writing
+- Prioritization
+- User Research
+
+Technical:
+- SQL
+- APIs
+- Analytics
+- Agile
+
+AI:
+- LLMs
+- Prompt Engineering
+- AI Workflows
+
+Projects section:
+Generate interactive cards for:
+- AI Sales Agent
+- FounderX
+- Product Case Studies
+- AI Product Concepts
+
+Each project must contain:
+- Problem
+- Solution
+- Product thinking
+- Metrics
+- Features
+- Technologies
+- Outcomes
+
+Product Thinking section:
+Create interactive case-study cards:
+- Improve Spotify
+- Redesign Uber onboarding
+- Feature prioritization examples
+
+Experience timeline:
+- Roles
+- Responsibilities
+- Learnings
+
+Certification section:
+- BITSOM AI Product Management Certification
+
+Contact section:
+- Name
+- Email
+- Message
+- LinkedIn
+- GitHub
+- Resume download
+
+8. Backend functionality:
+
+Create API routes and functionality for:
+
+Contact form:
+- Input validation
+- Success/error handling
+- Store messages
+- Email notifications
+
+Database:
+Use Supabase
+
+Create:
+contact_messages
+projects
+certifications
+
+Generate:
+- database schema
+- API functions
+- helper functions
+
+9. Add analytics:
+
+Track:
+- Resume downloads
+- Project clicks
+- Time spent on portfolio
+- Contact submissions
+
+10. Add AI assistant:
+
+Create a floating chatbot:
+Name:
+"Ask About Anuj"
+
+Capabilities:
+- Explain projects
+- Explain PM journey
+- Explain skills
+- Answer portfolio questions
+
+Use OpenAI API structure with placeholder keys.
+
+11. Create all environment variables:
+
+.env.local
+
+Generate:
+- Supabase variables
+- OpenAI variables
+- Email variables
+
+12. Make everything production-ready:
+- No placeholder errors
+- Strong typing
+- Responsive
+- Accessible
+- SEO optimized
+- Clean code
+- Modular architecture
+
+Build the complete implementation directly from the Figma design and create all required files.
+
+

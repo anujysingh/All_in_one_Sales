@@ -1,0 +1,479 @@
+AI Sales Agent:
+---------------
+
+UI-Prompt (Figma):
+-------------------
+
+Prompt:
+
+Build a modern, premium, responsive SaaS web application called AllinOneSales (AI Sales Agent).
+
+Product Overview
+
+AllinOneSales is an AI-powered sales copilot and agentic workflow platform designed to help sales teams reduce manual effort, automate repetitive workflows, improve lead conversion, and provide a unified sales command center.
+
+The platform acts as an intelligent assistant for sales teams by automating:
+
+Lead research and enrichment Follow-up workflows Pitch and quotation generation Sales pipeline tracking AI insights and recommendations
+
+Target users:
+
+Sales Representatives Sales Managers Relationship Managers Pre-sales Teams Sales Heads User Pain Points to Solve
+
+Design the product around these user problems:
+
+Missed follow-ups Manual quotation creation Fragmented communication channels Repetitive CRM updates Lack of a common sales cockpit 60–70% effort spent on non-selling work Design Requirements
+
+Create a highly polished B2B SaaS experience with:
+
+Clean modern interface AI-first experience Responsive for: Mobile Tablet Desktop Fast loading feel Minimal cognitive load Enterprise-level design Dark and Light mode Smooth animations and micro interactions Glassmorphism + clean cards Rounded corners Professional typography Sticky navigation Search everywhere functionality
+
+Design inspiration:
+
+HubSpot Salesforce Notion Slack Linear Cursor AI Monday.com Website Structure
+
+Landing Page
+Hero section:
+
+Headline:
+
+"Close More Deals with Your AI Sales Agent"
+
+Subheading:
+
+"Automate follow-ups, enrich leads, generate pitches, and manage your entire sales pipeline from one AI-powered command center."
+
+CTA buttons:
+
+Start Free Trial Book Demo
+
+Sections:
+
+Product benefits AI workflow animation Problem vs Solution Customer testimonials Feature cards Pricing FAQ Footer Auth Flow
+
+Design:
+
+Login Signup Forgot password Google sign-in Role selection
+
+Roles:
+
+Sales Rep Manager Admin Main Dashboard (Unified Sales Cockpit)
+
+Dashboard should feel like a mission-control center.
+
+Sections:
+
+Top Navigation:
+
+Search bar Notifications AI Assistant User profile Settings
+
+Sidebar:
+
+Dashboard Leads Follow-ups AI Research Agent Pitch Generator Quotations Analytics Meetings CRM Integrations Settings
+
+Main dashboard widgets:
+
+Pipeline Overview Leads by stage Conversion funnel Active opportunities AI Insights Panel Example insights: "15 hot leads detected" "3 follow-ups overdue" "Meeting conversion dropped 12%" "Suggested action: Contact top prospects" Manager Metrics
+
+Show:
+
+Total leads Deal value Conversion % Revenue generated Deals per rep Activity Timeline
+
+Show:
+
+Follow-up completed Meetings booked Proposal generated Lead updates AI Feature Screens Lead Research Agent
+
+Features:
+
+Prospect search Lead enrichment AI-generated company summary Social profile analysis Lead score Recommended actions
+
+Include:
+
+Lead cards Filters Search Hot/Warm/Cold tags Follow-up Multi Agent
+
+Features:
+
+Email automation WhatsApp automation Reminder triggers Sequence builder Meeting booking
+
+Create visual workflow builder:
+
+Example:
+
+Lead enters system
+
+↓
+
+Research complete
+
+↓
+
+Send personalized email
+
+↓
+
+Wait 2 days
+
+↓
+
+If no reply
+
+↓
+
+Send WhatsApp follow-up
+
+↓
+
+Schedule meeting
+
+Smart Pitch Generator
+
+Features:
+
+Industry selection Proposal generation Competitive analysis Quotation generation Editable AI drafts
+
+Output panel:
+
+AI-generated content Download PDF Share Edit Analytics Page
+
+Include:
+
+Charts for:
+
+Lead conversion Revenue trends Follow-up success Rep performance Funnel drop-offs AI Assistant Experience
+
+Persistent AI chat assistant on every page.
+
+Capabilities:
+
+Summarize deals Generate emails Recommend next actions Answer sales questions Create quotations Provide insights UX Edge Cases
+
+Design:
+
+Empty states Error states Loading skeletons Notifications Success states Permission errors Security and Trust Layer
+
+Add dedicated sections for:
+
+Human-in-the-loop approval AI transparency labels Audit logs Role-based access Privacy and compliance Future Roadmap Area
+
+Display upcoming features:
+
+Presentation Maker AI Comparison PDF Generator Deep Research Agent Autonomous Sales Agent Network Real-time Call Assistant Expected Output
+
+Generate:
+
+Complete responsive UI Production-quality layouts Design system Component library User flows Modern SaaS interactions High-fidelity screens Developer-ready structure
+
+======================================================================================================================================================
+
+
+Backend-Prompt (Cursor):
+------------------------
+
+Prompt:
+
+I already have the frontend/UI designed in Figma for my product AllinOneSales (AI Sales Agent). Use Figma MCP to read and understand the existing design system, screens, component hierarchy, flows, layouts, and UI states directly from Figma.
+
+Do not redesign the interface.
+
+Use the Figma design as the source of truth and integrate backend functionality with the existing UI.
+
+Goal
+
+Build the complete backend architecture and connect all frontend screens with functional APIs and workflows.
+
+Preserve:
+
+Existing layouts
+Component styling
+User flows
+Responsiveness
+Design system
+Navigation structure
+Existing animations and interactions
+
+Only implement backend logic and frontend integration.
+
+Product Overview
+
+AllinOneSales is an AI-powered sales copilot and workflow automation platform helping sales teams:
+
+Reduce manual work
+Automate follow-ups
+Generate pitches
+Manage leads
+Create quotations
+Track sales performance
+Provide AI insights
+Tech Stack
+
+Frontend:
+
+Existing Figma UI → integrate via Figma MCP
+
+Backend:
+
+Node.js
+Express.js
+TypeScript
+
+Database:
+
+PostgreSQL
+
+ORM:
+
+Prisma
+
+Authentication:
+
+JWT
+Refresh tokens
+Google OAuth
+
+Caching:
+
+Redis
+
+AI:
+
+OpenAI APIs
+Agent orchestration
+
+Storage:
+
+AWS S3
+
+Real-time:
+
+Socket.io
+
+Deployment:
+
+Docker
+Vercel (frontend)
+Railway or AWS (backend)
+Backend Folder Structure
+
+Create scalable production architecture:
+
+backend/
+├── controllers
+├── routes
+├── services
+├── middleware
+├── models
+├── prisma
+├── utils
+├── agents
+├── prompts
+├── workflows
+├── integrations
+├── auth
+├── config
+├── sockets
+├── logs
+└── tests
+Authentication System
+
+Create:
+
+Signup
+Login
+Logout
+Forgot password
+Google login
+JWT authentication
+Refresh tokens
+Session management
+
+Roles:
+
+Sales Representative
+Manager
+Admin
+
+Role-based access:
+
+Sales Rep:
+
+Leads
+Follow-ups
+AI tools
+
+Manager:
+
+Team analytics
+Dashboard metrics
+
+Admin:
+
+User management
+System settings
+Database Schema
+
+Users:
+
+id
+name
+email
+role
+password
+profile image
+
+Leads:
+
+id
+company
+contact person
+email
+industry
+score
+status
+notes
+
+FollowUps:
+
+id
+lead id
+communication channel
+trigger conditions
+scheduled time
+
+Meetings:
+
+id
+lead id
+meeting time
+status
+
+Proposals:
+
+id
+content
+quotation
+generated by AI
+
+Activities:
+
+id
+user id
+action type
+timestamp
+
+AIInsights:
+
+id
+recommendation
+priority
+created date
+APIs
+
+Create APIs for:
+
+Authentication:
+
+POST /auth/signup
+POST /auth/login
+POST /auth/logout
+GET /auth/profile
+
+Leads:
+
+GET /leads
+POST /leads
+PUT /leads/:id
+DELETE /leads/:id
+
+Follow-ups:
+
+GET /followups
+POST /followups
+
+Pitch generation:
+
+POST /generate-pitch
+
+Quotations:
+
+POST /generate-quotation
+
+Dashboard:
+
+GET /dashboard/metrics
+
+AI assistant:
+
+POST /ai/chat
+AI Agents
+
+Create separate agent workflows:
+
+Lead Research Agent
+
+Tasks:
+
+Lead enrichment
+Company research
+Lead scoring
+AI summaries
+Follow-Up Agent
+
+Tasks:
+
+Email automation
+WhatsApp automation
+Trigger scheduling
+Meeting booking
+Pitch Generator Agent
+
+Tasks:
+
+Industry analysis
+Proposal generation
+Competitive positioning
+Quotation generation
+Integrations
+
+Add:
+
+Gmail API
+WhatsApp API
+CRM APIs
+Calendar API
+Notification service
+Dashboard Logic
+
+Connect widgets from existing UI to live data:
+
+Lead pipeline
+Conversion funnel
+Revenue metrics
+Activity timeline
+AI recommendations
+Security
+
+Implement:
+
+Input validation
+Rate limiting
+Prompt injection prevention
+Encryption
+Audit logs
+Human approval for AI actions
+Output Required
+
+Generate:
+
+Backend code
+Database schema
+Prisma models
+API routes
+Controllers
+Agent workflows
+Integration layer
+API connections to existing Figma frontend
+Environment variables
+Docker configuration
+Production-ready architecture
+
+Use the Figma MCP structure as the UI reference and automatically bind components to backend data and actions.

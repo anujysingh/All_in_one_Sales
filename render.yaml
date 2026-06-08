@@ -1,0 +1,35 @@
+# Render Blueprint for the AllinOneSales FastAPI backend.
+# Render → New → Blueprint → connect this repo to auto-create the service.
+# Secrets are marked `sync: false` so you set them in the dashboard, never in git.
+services:
+  - type: web
+    name: allinonesales-api
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: python -m uvicorn backend.main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.7
+      - key: DEBUG
+        value: "false"
+      - key: FOLLOWUP_DELAY_MINUTES
+        value: "4320"
+      # ---- Set these in the Render dashboard (Environment tab) ----
+      - key: DATABASE_URL
+        sync: false
+      - key: SUPABASE_URL
+        sync: false
+      - key: SUPABASE_JWT_SECRET
+        sync: false
+      - key: CORS_ORIGINS
+        sync: false
+      - key: N8N_WEBHOOK_SECRET
+        sync: false
+      - key: N8N_RESEARCH_WEBHOOK_URL
+        sync: false
+      - key: N8N_EMAIL_WEBHOOK_URL
+        sync: false
+      - key: N8N_SEND_WEBHOOK_URL
+        sync: false

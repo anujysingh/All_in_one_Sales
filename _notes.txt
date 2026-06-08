@@ -1,0 +1,375 @@
+AI Sales Agent:
+
+PRD.
+System Architecture.
+Jira Tasks -> Epics -> user stories -> Sprint -> Scrum(Agile) Planning.
+MVP Features.
+
+
+=======================================================================
+
+Module 1: Authentication 
+Screens
+Login
+Signup
+Forgot Password
+
+Use:
+Supabase Auth
+Do NOT build custom auth.
+
+=======================================================================
+
+Module 2: Dashboard- Metrics:
+
+Total Leads
+Contacted Leads
+Qualified Leads
+Emails Sent
+Replies
+
+This is your home page.
+
+
+=======================================================================
+Module 3: Lead Management
+Core CRM
+
+Add Lead:
+
+Name
+Email
+Company
+Role
+LinkedIn
+Phone
+Status
+
+Lead List:
+
+Search
+Filter
+Sort
+Pagination
+
+Lead Detail:
+
+Lead Information
+Activity Timeline
+Email History
+
+-------------------------------------------------------------------------
+Database Design: SQL
+
+leads
+
+id
+name
+email
+company
+role
+linkedin
+phone
+status
+created_at
+
+
+Status: values 
+new
+contacted
+qualified
+meeting_booked
+closed
+
+activities:
+
+id
+lead_id
+activity_type
+notes
+created_at
+
+Example:
+
+Lead Created
+Email Sent
+Followup Sent
+Meeting Booked
+
+
+campaigns:
+
+id
+name
+description
+status
+created_at
+
+emails
+
+id
+lead_id
+subject
+body
+status
+sent_at
+
+==========================================================================
+
+Module 4: Campaign Management
+
+Create Campaign
+
+Q2 Outreach
+PM Outreach
+Startup Founders
+Assign leads.
+
+=========================================================================
+
+Module 5: Email Center
+
+User can:
+
+Draft Email
+Edit Email
+Send Email
+View History
+No AI yet.
+
+=========================================================================
+
+Module 6: Analytics
+
+Show:
+
+Lead Count
+Emails Sent
+Replies
+Conversion Rate
+Simple charts.
+
+==========================================================================
+
+Backend APIs
+
+Leads:
+
+POST /leads
+GET /leads
+GET /leads/{id}
+PUT /leads/{id}
+DELETE /leads/{id}
+
+Campaigns:
+
+POST /campaigns
+GET /campaigns
+PUT /campaigns/{id}
+
+Emails:
+
+POST /emails/send
+GET /emails/history
+
+Dashboard:
+
+GET /dashboard
+
+=========================================================================
+
+Deliverable- At this point you have:
+
+Working CRM
+No AI.
+No agents.
+Just a solid product.
+
+
+
+==========================================================================
+==========================AGENTIC FLOW====================================
+==========================================================================
+
+Agent 1:
+
+Lead Research Agent
+
+User clicks: Research Lead
+Input: Lead Name, Company
+
+Workflow
+
+n8n Webhook
+↓
+Tavily Search
+↓
+Company Website
+↓
+OpenAI
+↓
+Summary
+
+Output
+Company Summary
+Pain Points
+Recommended Pitch
+
+Store inside: lead_insights
+table.
+
+
+
+Agent 2
+Outreach Agent
+
+Button:
+
+Generate Email
+
+Workflow
+
+Lead Data
+
+↓
+
+Lead Insight
+
+↓
+
+OpenAI
+
+↓
+
+Email Draft
+
+Output
+
+Subject
+
+Body
+
+CTA
+
+Save in emails table.
+
+Agent 3
+Send Agent
+
+Button:
+
+Send Email
+
+Workflow
+
+Email Draft
+
+↓
+
+Resend
+
+↓
+
+Activity Log
+
+Update:
+
+Email Sent
+
+inside activities.
+
+Agent 4
+Follow-up Agent
+
+Most important.
+
+Trigger:
+
+Email Sent
+
+Workflow
+
+Wait 3 Days
+
+↓
+
+Check Reply
+
+↓
+
+No Reply?
+
+↓
+
+Generate Follow-up
+
+↓
+
+Send Follow-up
+
+Updates CRM automatically.
+
+Agent 5
+Lead Scoring Agent
+
+Input:
+
+Company
+
+Role
+
+Industry
+
+Output:
+
+Hot Lead
+
+Warm Lead
+
+Cold Lead
+
+Store:
+
+lead_score
+Agent 6
+Meeting Booking Agent
+
+When reply contains:
+
+Let's connect
+
+Schedule a call
+
+Book demo
+
+Workflow
+
+Email Reply
+
+↓
+
+AI Classification
+
+↓
+
+Calendar Link
+
+↓
+
+Update CRM
+n8n Folder Structure
+
+Create workflows:
+
+01_lead_research
+
+02_email_generation
+
+03_send_email
+
+04_followup_agent
+
+05_lead_scoring
+
+06_meeting_booking
+
